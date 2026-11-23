@@ -25,3 +25,30 @@ model User {
  
   @@map("users")
 }
+
+model Fasility {
+  kodeFasility       String @unique
+  namaFasility       String
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+ 
+  @@map("Fasility")
+}
+
+model type_unit {
+  id                  Int      @id @default(autoincrement())
+  namaTypeUnit      String
+  branch_id           Int
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+ 
+  @@map("type_unit")
+}
+
+model Type_unit_fasility {
+  id                  Int      @id @default(autoincrement())
+  kodeFasility       String
+ 
+  @@map("Type_unit_fasility")
+}
+

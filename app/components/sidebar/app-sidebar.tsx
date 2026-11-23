@@ -20,6 +20,11 @@ const listMenu = [
         name: "User",
         url: "/admin/user-management",
         icon: User
+    },
+    {
+        name: "Fasility",
+        url: "/admin/fasility",
+        icon: User
     }
 ]
 

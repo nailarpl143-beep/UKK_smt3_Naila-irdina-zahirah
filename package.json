@@ -1,13 +1,12 @@
 {
-  "name": "ukk-smt3",
+  "name": "UKK-smt3_Naila-irdina-zahirah",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev -p 3015",
-    "build": "next build",
-    "start": "next start -p 3015",
-    "lint": "eslint"
-  },
+"scripts": {
+  "dev": "next dev -p 3015",
+  "build": "next build",
+  "start": "next start"
+},
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
