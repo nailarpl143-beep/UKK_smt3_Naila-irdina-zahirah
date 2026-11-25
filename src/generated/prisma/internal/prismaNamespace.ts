@@ -398,9 +398,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
-  Fasility: 'Fasility',
-  type_unit: 'type_unit',
-  Type_unit_fasility: 'Type_unit_fasility'
+  Facility: 'Facility',
+  TypeUnit: 'TypeUnit',
+  TypeUnitFacility: 'TypeUnitFacility'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "fasility" | "type_unit" | "type_unit_fasility"
+    modelProps: "user" | "facility" | "typeUnit" | "typeUnitFacility"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -486,201 +486,201 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Fasility: {
-      payload: Prisma.$FasilityPayload<ExtArgs>
-      fields: Prisma.FasilityFieldRefs
+    Facility: {
+      payload: Prisma.$FacilityPayload<ExtArgs>
+      fields: Prisma.FacilityFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.FasilityFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload> | null
+          args: Prisma.FacilityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.FasilityFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         findFirst: {
-          args: Prisma.FasilityFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload> | null
+          args: Prisma.FacilityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.FasilityFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         findMany: {
-          args: Prisma.FasilityFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>[]
+          args: Prisma.FacilityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>[]
         }
         create: {
-          args: Prisma.FasilityCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         createMany: {
-          args: Prisma.FasilityCreateManyArgs<ExtArgs>
+          args: Prisma.FacilityCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         delete: {
-          args: Prisma.FasilityDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         update: {
-          args: Prisma.FasilityUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         deleteMany: {
-          args: Prisma.FasilityDeleteManyArgs<ExtArgs>
+          args: Prisma.FacilityDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.FasilityUpdateManyArgs<ExtArgs>
+          args: Prisma.FacilityUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         upsert: {
-          args: Prisma.FasilityUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FasilityPayload>
+          args: Prisma.FacilityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FacilityPayload>
         }
         aggregate: {
-          args: Prisma.FasilityAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFasility>
+          args: Prisma.FacilityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFacility>
         }
         groupBy: {
-          args: Prisma.FasilityGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FasilityGroupByOutputType>[]
+          args: Prisma.FacilityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacilityGroupByOutputType>[]
         }
         count: {
-          args: Prisma.FasilityCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FasilityCountAggregateOutputType> | number
+          args: Prisma.FacilityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FacilityCountAggregateOutputType> | number
         }
       }
     }
-    type_unit: {
-      payload: Prisma.$type_unitPayload<ExtArgs>
-      fields: Prisma.type_unitFieldRefs
+    TypeUnit: {
+      payload: Prisma.$TypeUnitPayload<ExtArgs>
+      fields: Prisma.TypeUnitFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.type_unitFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload> | null
+          args: Prisma.TypeUnitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.type_unitFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         findFirst: {
-          args: Prisma.type_unitFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload> | null
+          args: Prisma.TypeUnitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.type_unitFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         findMany: {
-          args: Prisma.type_unitFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>[]
+          args: Prisma.TypeUnitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>[]
         }
         create: {
-          args: Prisma.type_unitCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         createMany: {
-          args: Prisma.type_unitCreateManyArgs<ExtArgs>
+          args: Prisma.TypeUnitCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         delete: {
-          args: Prisma.type_unitDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         update: {
-          args: Prisma.type_unitUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         deleteMany: {
-          args: Prisma.type_unitDeleteManyArgs<ExtArgs>
+          args: Prisma.TypeUnitDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.type_unitUpdateManyArgs<ExtArgs>
+          args: Prisma.TypeUnitUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         upsert: {
-          args: Prisma.type_unitUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$type_unitPayload>
+          args: Prisma.TypeUnitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitPayload>
         }
         aggregate: {
-          args: Prisma.Type_unitAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateType_unit>
+          args: Prisma.TypeUnitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTypeUnit>
         }
         groupBy: {
-          args: Prisma.type_unitGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Type_unitGroupByOutputType>[]
+          args: Prisma.TypeUnitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TypeUnitGroupByOutputType>[]
         }
         count: {
-          args: Prisma.type_unitCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Type_unitCountAggregateOutputType> | number
+          args: Prisma.TypeUnitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TypeUnitCountAggregateOutputType> | number
         }
       }
     }
-    Type_unit_fasility: {
-      payload: Prisma.$Type_unit_fasilityPayload<ExtArgs>
-      fields: Prisma.Type_unit_fasilityFieldRefs
+    TypeUnitFacility: {
+      payload: Prisma.$TypeUnitFacilityPayload<ExtArgs>
+      fields: Prisma.TypeUnitFacilityFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.Type_unit_fasilityFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload> | null
+          args: Prisma.TypeUnitFacilityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.Type_unit_fasilityFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         findFirst: {
-          args: Prisma.Type_unit_fasilityFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload> | null
+          args: Prisma.TypeUnitFacilityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.Type_unit_fasilityFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         findMany: {
-          args: Prisma.Type_unit_fasilityFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>[]
+          args: Prisma.TypeUnitFacilityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>[]
         }
         create: {
-          args: Prisma.Type_unit_fasilityCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         createMany: {
-          args: Prisma.Type_unit_fasilityCreateManyArgs<ExtArgs>
+          args: Prisma.TypeUnitFacilityCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         delete: {
-          args: Prisma.Type_unit_fasilityDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         update: {
-          args: Prisma.Type_unit_fasilityUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         deleteMany: {
-          args: Prisma.Type_unit_fasilityDeleteManyArgs<ExtArgs>
+          args: Prisma.TypeUnitFacilityDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.Type_unit_fasilityUpdateManyArgs<ExtArgs>
+          args: Prisma.TypeUnitFacilityUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         upsert: {
-          args: Prisma.Type_unit_fasilityUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$Type_unit_fasilityPayload>
+          args: Prisma.TypeUnitFacilityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TypeUnitFacilityPayload>
         }
         aggregate: {
-          args: Prisma.Type_unit_fasilityAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateType_unit_fasility>
+          args: Prisma.TypeUnitFacilityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTypeUnitFacility>
         }
         groupBy: {
-          args: Prisma.Type_unit_fasilityGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Type_unit_fasilityGroupByOutputType>[]
+          args: Prisma.TypeUnitFacilityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TypeUnitFacilityGroupByOutputType>[]
         }
         count: {
-          args: Prisma.Type_unit_fasilityCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Type_unit_fasilityCountAggregateOutputType> | number
+          args: Prisma.TypeUnitFacilityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TypeUnitFacilityCountAggregateOutputType> | number
         }
       }
     }
@@ -738,33 +738,33 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const FasilityScalarFieldEnum = {
-  kodeFasility: 'kodeFasility',
-  namaFasility: 'namaFasility',
+export const FacilityScalarFieldEnum = {
+  kodeFacility: 'kodeFacility',
+  namaFacility: 'namaFacility',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type FasilityScalarFieldEnum = (typeof FasilityScalarFieldEnum)[keyof typeof FasilityScalarFieldEnum]
+export type FacilityScalarFieldEnum = (typeof FacilityScalarFieldEnum)[keyof typeof FacilityScalarFieldEnum]
 
 
-export const Type_unitScalarFieldEnum = {
-  id: 'id',
+export const TypeUnitScalarFieldEnum = {
+  idUnitType: 'idUnitType',
   namaTypeUnit: 'namaTypeUnit',
-  branch_id: 'branch_id',
+  branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type Type_unitScalarFieldEnum = (typeof Type_unitScalarFieldEnum)[keyof typeof Type_unitScalarFieldEnum]
+export type TypeUnitScalarFieldEnum = (typeof TypeUnitScalarFieldEnum)[keyof typeof TypeUnitScalarFieldEnum]
 
 
-export const Type_unit_fasilityScalarFieldEnum = {
-  id: 'id',
-  kodeFasility: 'kodeFasility'
+export const TypeUnitFacilityScalarFieldEnum = {
+  idUnitType: 'idUnitType',
+  kodeFacility: 'kodeFacility'
 } as const
 
-export type Type_unit_fasilityScalarFieldEnum = (typeof Type_unit_fasilityScalarFieldEnum)[keyof typeof Type_unit_fasilityScalarFieldEnum]
+export type TypeUnitFacilityScalarFieldEnum = (typeof TypeUnitFacilityScalarFieldEnum)[keyof typeof TypeUnitFacilityScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -795,26 +795,26 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
-export const FasilityOrderByRelevanceFieldEnum = {
-  kodeFasility: 'kodeFasility',
-  namaFasility: 'namaFasility'
+export const FacilityOrderByRelevanceFieldEnum = {
+  kodeFacility: 'kodeFacility',
+  namaFacility: 'namaFacility'
 } as const
 
-export type FasilityOrderByRelevanceFieldEnum = (typeof FasilityOrderByRelevanceFieldEnum)[keyof typeof FasilityOrderByRelevanceFieldEnum]
+export type FacilityOrderByRelevanceFieldEnum = (typeof FacilityOrderByRelevanceFieldEnum)[keyof typeof FacilityOrderByRelevanceFieldEnum]
 
 
-export const type_unitOrderByRelevanceFieldEnum = {
+export const TypeUnitOrderByRelevanceFieldEnum = {
   namaTypeUnit: 'namaTypeUnit'
 } as const
 
-export type type_unitOrderByRelevanceFieldEnum = (typeof type_unitOrderByRelevanceFieldEnum)[keyof typeof type_unitOrderByRelevanceFieldEnum]
+export type TypeUnitOrderByRelevanceFieldEnum = (typeof TypeUnitOrderByRelevanceFieldEnum)[keyof typeof TypeUnitOrderByRelevanceFieldEnum]
 
 
-export const Type_unit_fasilityOrderByRelevanceFieldEnum = {
-  kodeFasility: 'kodeFasility'
+export const TypeUnitFacilityOrderByRelevanceFieldEnum = {
+  kodeFacility: 'kodeFacility'
 } as const
 
-export type Type_unit_fasilityOrderByRelevanceFieldEnum = (typeof Type_unit_fasilityOrderByRelevanceFieldEnum)[keyof typeof Type_unit_fasilityOrderByRelevanceFieldEnum]
+export type TypeUnitFacilityOrderByRelevanceFieldEnum = (typeof TypeUnitFacilityOrderByRelevanceFieldEnum)[keyof typeof TypeUnitFacilityOrderByRelevanceFieldEnum]
 
 
 
@@ -1002,9 +1002,9 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
-  fasility?: Prisma.FasilityOmit
-  type_unit?: Prisma.type_unitOmit
-  type_unit_fasility?: Prisma.Type_unit_fasilityOmit
+  facility?: Prisma.FacilityOmit
+  typeUnit?: Prisma.TypeUnitOmit
+  typeUnitFacility?: Prisma.TypeUnitFacilityOmit
 }
 
 /* Types for Logging */

@@ -47,17 +47,17 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
- * Model Fasility
+ * Model Facility
  * 
  */
-export type Fasility = Prisma.FasilityModel
+export type Facility = Prisma.FacilityModel
 /**
- * Model type_unit
+ * Model TypeUnit
  * 
  */
-export type type_unit = Prisma.type_unitModel
+export type TypeUnit = Prisma.TypeUnitModel
 /**
- * Model Type_unit_fasility
+ * Model TypeUnitFacility
  * 
  */
-export type Type_unit_fasility = Prisma.Type_unit_fasilityModel
+export type TypeUnitFacility = Prisma.TypeUnitFacilityModel

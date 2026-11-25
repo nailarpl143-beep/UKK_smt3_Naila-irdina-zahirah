@@ -8,7 +8,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { User, Home } from "lucide-react"
+import { User, Home, Building2, Layers } from "lucide-react"
 
 const listMenu = [
     {
@@ -22,9 +22,14 @@ const listMenu = [
         icon: User
     },
     {
-        name: "Fasility",
-        url: "/admin/fasility",
-        icon: User
+        name: "Facility",
+        url: "/admin/facility",
+        icon: Building2
+    },
+    {
+        name: "Unit Facility",
+        url: "/admin/type-unit",
+        icon: Layers
     }
 ]
 

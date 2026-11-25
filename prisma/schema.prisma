@@ -1,17 +1,17 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
- 
+
 // Get a free hosted Postgres database in seconds: `npx create-db`
- 
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
- 
+
 datasource db {
   provider = "mysql"
 }
- 
+
 model User {
   id        Int      @id @default(autoincrement())
   kodeUser  String   @unique
@@ -22,33 +22,39 @@ model User {
   token     String?  @db.Text
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
- 
+
   @@map("users")
 }
 
-model Fasility {
-  kodeFasility       String @unique
-  namaFasility       String
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
- 
-  @@map("Fasility")
+model Facility {
+  kodeFacility String   @id @map("kode_facility")
+  namaFacility String   @map("nama_facility")
+  createdAt    DateTime @default(now()) @map("create_at")
+  updatedAt    DateTime @updatedAt @map("update_at")
+
+  TypeUnitFacility TypeUnitFacility[]
+
+  @@map("tbl_facility")
 }
 
-model type_unit {
-  id                  Int      @id @default(autoincrement())
-  namaTypeUnit      String
-  branch_id           Int
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
- 
-  @@map("type_unit")
+model TypeUnit {
+  idUnitType   Int                 @id @default(autoincrement()) @map("id_unit_type")
+  namaTypeUnit String              @map("nama_type_unit")
+  branchId     Int                 @map("branch_id")
+  createdAt    DateTime            @default(now()) @map("create_at")
+  updatedAt    DateTime            @updatedAt @map("update_at")
+  facility     TypeUnitFacility[]
+
+  @@map("tbl_type_unit")
 }
 
-model Type_unit_fasility {
-  id                  Int      @id @default(autoincrement())
-  kodeFasility       String
- 
-  @@map("Type_unit_fasility")
-}
+model TypeUnitFacility {
+  idUnitType   Int    @map("id_unit_type")
+  kodeFacility String @map("kode_facility")
 
+  typeUnit TypeUnit @relation(fields: [idUnitType], references: [idUnitType], onDelete: Cascade)
+  facility Facility @relation(fields: [kodeFacility], references: [kodeFacility], onDelete: Cascade)
+
+  @@id([idUnitType, kodeFacility])
+  @@map("tbl_type_unit_facility")
+}

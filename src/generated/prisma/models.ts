@@ -9,7 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
-export type * from './models/Fasility'
-export type * from './models/type_unit'
-export type * from './models/Type_unit_fasility'
+export type * from './models/Facility'
+export type * from './models/TypeUnit'
+export type * from './models/TypeUnitFacility'
 export type * from './commonInputTypes'

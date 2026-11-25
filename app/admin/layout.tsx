@@ -1,9 +1,12 @@
 
 import { Suspense } from "react"
+
+// Komenin supaya ga ke redirect
 import { connection } from "next/server"
 import { redirect } from "next/navigation"
-
 import { getAuthenticatedUser } from "@/lib/auth"
+// sampai sini
+
 import { AppSidebar } from "@/app/components/sidebar/app-sidebar"
 
 import {
@@ -48,15 +51,19 @@ async function AdminShell({
 }: {
   children: React.ReactNode
 }) {
+
+// komenin supaya ga ke redirect
   // Menunggu request masuk
   await connection()
 
   // Pengecekan token
   const user = await getAuthenticatedUser()
 
+  // Jika user belum login, otomatis diarahkan ke halaman utama
   if (!user) {
     redirect("/")
   }
+// sampe sini
 
   return (
     <SidebarProvider>

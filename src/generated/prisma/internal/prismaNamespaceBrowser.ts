@@ -52,9 +52,9 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Fasility: 'Fasility',
-  type_unit: 'type_unit',
-  Type_unit_fasility: 'Type_unit_fasility'
+  Facility: 'Facility',
+  TypeUnit: 'TypeUnit',
+  TypeUnitFacility: 'TypeUnitFacility'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,33 +88,33 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-export const FasilityScalarFieldEnum = {
-  kodeFasility: 'kodeFasility',
-  namaFasility: 'namaFasility',
+export const FacilityScalarFieldEnum = {
+  kodeFacility: 'kodeFacility',
+  namaFacility: 'namaFacility',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type FasilityScalarFieldEnum = (typeof FasilityScalarFieldEnum)[keyof typeof FasilityScalarFieldEnum]
+export type FacilityScalarFieldEnum = (typeof FacilityScalarFieldEnum)[keyof typeof FacilityScalarFieldEnum]
 
 
-export const Type_unitScalarFieldEnum = {
-  id: 'id',
+export const TypeUnitScalarFieldEnum = {
+  idUnitType: 'idUnitType',
   namaTypeUnit: 'namaTypeUnit',
-  branch_id: 'branch_id',
+  branchId: 'branchId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type Type_unitScalarFieldEnum = (typeof Type_unitScalarFieldEnum)[keyof typeof Type_unitScalarFieldEnum]
+export type TypeUnitScalarFieldEnum = (typeof TypeUnitScalarFieldEnum)[keyof typeof TypeUnitScalarFieldEnum]
 
 
-export const Type_unit_fasilityScalarFieldEnum = {
-  id: 'id',
-  kodeFasility: 'kodeFasility'
+export const TypeUnitFacilityScalarFieldEnum = {
+  idUnitType: 'idUnitType',
+  kodeFacility: 'kodeFacility'
 } as const
 
-export type Type_unit_fasilityScalarFieldEnum = (typeof Type_unit_fasilityScalarFieldEnum)[keyof typeof Type_unit_fasilityScalarFieldEnum]
+export type TypeUnitFacilityScalarFieldEnum = (typeof TypeUnitFacilityScalarFieldEnum)[keyof typeof TypeUnitFacilityScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -145,24 +145,24 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
-export const FasilityOrderByRelevanceFieldEnum = {
-  kodeFasility: 'kodeFasility',
-  namaFasility: 'namaFasility'
+export const FacilityOrderByRelevanceFieldEnum = {
+  kodeFacility: 'kodeFacility',
+  namaFacility: 'namaFacility'
 } as const
 
-export type FasilityOrderByRelevanceFieldEnum = (typeof FasilityOrderByRelevanceFieldEnum)[keyof typeof FasilityOrderByRelevanceFieldEnum]
+export type FacilityOrderByRelevanceFieldEnum = (typeof FacilityOrderByRelevanceFieldEnum)[keyof typeof FacilityOrderByRelevanceFieldEnum]
 
 
-export const type_unitOrderByRelevanceFieldEnum = {
+export const TypeUnitOrderByRelevanceFieldEnum = {
   namaTypeUnit: 'namaTypeUnit'
 } as const
 
-export type type_unitOrderByRelevanceFieldEnum = (typeof type_unitOrderByRelevanceFieldEnum)[keyof typeof type_unitOrderByRelevanceFieldEnum]
+export type TypeUnitOrderByRelevanceFieldEnum = (typeof TypeUnitOrderByRelevanceFieldEnum)[keyof typeof TypeUnitOrderByRelevanceFieldEnum]
 
 
-export const Type_unit_fasilityOrderByRelevanceFieldEnum = {
-  kodeFasility: 'kodeFasility'
+export const TypeUnitFacilityOrderByRelevanceFieldEnum = {
+  kodeFacility: 'kodeFacility'
 } as const
 
-export type Type_unit_fasilityOrderByRelevanceFieldEnum = (typeof Type_unit_fasilityOrderByRelevanceFieldEnum)[keyof typeof Type_unit_fasilityOrderByRelevanceFieldEnum]
+export type TypeUnitFacilityOrderByRelevanceFieldEnum = (typeof TypeUnitFacilityOrderByRelevanceFieldEnum)[keyof typeof TypeUnitFacilityOrderByRelevanceFieldEnum]
 

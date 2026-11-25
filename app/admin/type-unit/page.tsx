@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useEffect, useState } from "react"
@@ -24,45 +23,50 @@ import {
     TableRow,
 } from "@/components/ui/table"
 
-type ManagedFasility = {
-    kodeFasility: string | null
-    namaFasility: string
+type ManagedTypeUnit = {
+    idUnitType: number
+    namaTypeUnit: string
+    branchId: number
     createdAt: string
 }
 
 const PAGE_SIZE = 10
 
-export default function FasilityManagementPage() {
+export default function TypeUnitManagementPage() {
     const router = useRouter()
-    const [fasility, setFasility] = useState<ManagedFasility[]>([])
+
+    const [typeUnits, setTypeUnits] = useState<ManagedTypeUnit[]>([])
     const [currentPage, setCurrentPage] = useState(1)
-    const [totalFasility, setTotalFasility] = useState(0)
+    const [totalTypeUnits, setTotalTypeUnits] = useState(0)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState("")
 
-    async function loadFasility(page = currentPage) {
+    async function loadTypeUnits(page = currentPage) {
         setIsLoading(true)
         setError("")
 
         try {
             const response = await fetch(
-                `/api/auth/fasility?page=${page}&pageSize=${PAGE_SIZE}`
+                `/api/auth/type-unit?page=${page}&pageSize=${PAGE_SIZE}`
             )
 
             const result = await response.json()
 
             if (!response.ok) {
-                throw new Error(result.error ?? "Gagal memuat fasility.")
+                throw new Error(
+                    result.error ?? "Gagal memuat Unit Facility."
+                )
             }
 
-            setFasility(result.fasility)
-            setTotalFasility(result.pagination.totalFasility)
+            setTypeUnits(result.typeUnits)
+            setTotalTypeUnits(result.pagination.totalTypeUnits)
             setCurrentPage(result.pagination.page)
+
         } catch (loadError) {
             setError(
                 loadError instanceof Error
                     ? loadError.message
-                    : "Gagal memuat fasility."
+                    : "Gagal memuat Unit Facility."
             )
         } finally {
             setIsLoading(false)
@@ -70,70 +74,84 @@ export default function FasilityManagementPage() {
     }
 
     useEffect(() => {
-        void loadFasility(1)
+        void loadTypeUnits(1)
     }, [])
 
     function goToPage(page: number) {
-        setCurrentPage(page)
-        void loadFasility(page)
+        void loadTypeUnits(page)
     }
 
-    async function deleteFasility(item: ManagedFasility) {
-        if (!window.confirm(`Hapus fasility ${item.namaFasility}?`)) return
+    async function deleteTypeUnit(item: ManagedTypeUnit) {
+        if (!window.confirm(
+            `Hapus Unit Facility ${item.namaTypeUnit}?`
+        )) return
 
         setError("")
 
         try {
-            const response = await fetch(`/api/auth/fasility/${item.kodeFasility}`, {
-                method: "DELETE",
-            })
+            const response = await fetch(
+                `/api/auth/type-unit/${item.idUnitType}`,
+                {
+                    method: "DELETE",
+                }
+            )
 
             const result = await response.json()
 
             if (!response.ok) {
-                throw new Error(result.error ?? "Gagal menghapus fasility.")
+                throw new Error(
+                    result.error ?? "Gagal menghapus Unit Facility."
+                )
             }
 
-            if (fasility.length === 1 && currentPage > 1) {
-                goToPage(currentPage - 1)
+            if (typeUnits.length === 1 && currentPage > 1) {
+                await loadTypeUnits(currentPage - 1)
             } else {
-                await loadFasility(currentPage)
+                await loadTypeUnits(currentPage)
             }
+
         } catch (deleteError) {
             setError(
                 deleteError instanceof Error
                     ? deleteError.message
-                    : "Gagal menghapus fasility."
+                    : "Gagal menghapus Unit Facility."
             )
         }
     }
 
-    const totalPages = Math.max(1, Math.ceil(totalFasility / PAGE_SIZE))
+    const totalPages = Math.max(
+        1,
+        Math.ceil(totalTypeUnits / PAGE_SIZE)
+    )
 
     return (
-        <Card className="m-6 px-4">
+        <Card className="m-6 px-4 py-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h1 className="mb-1 text-2xl font-bold">
-                        Fasility Management
+                        Unit Facility Management
                     </h1>
+
                     <p className="text-sm text-muted-foreground">
-                        Kelola akun pengguna.
+                        Kelola data Unit Facility.
                     </p>
                 </div>
 
                 <Button
                     onClick={() =>
-                        router.push("/admin/user/form/add")
+                        router.push("/admin/type-unit/form/add")
                     }
                 >
                     <Plus aria-hidden="true" />
-                    Tambah fasility
+                    Tambah Unit Facility
                 </Button>
             </div>
 
             {error && (
-                <p role="alert" className="mt-4 text-sm text-destructive">
+                <p
+                    role="alert"
+                    className="mt-4 text-sm text-destructive"
+                >
                     {error}
                 </p>
             )}
@@ -142,8 +160,9 @@ export default function FasilityManagementPage() {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Kode fasility</TableHead>
-                            <TableHead>Nama</TableHead>
+                            <TableHead>ID Unit</TableHead>
+                            <TableHead>Nama Unit Facility</TableHead>
+                            <TableHead>Branch ID</TableHead>
                             <TableHead>Dibuat</TableHead>
                             <TableHead className="text-right">
                                 Aksi
@@ -154,50 +173,34 @@ export default function FasilityManagementPage() {
                     <TableBody>
                         {isLoading ? (
                             <TableRow>
-                                <TableCell
-                                    colSpan={8}
-                                    className="text-center"
-                                >
-                                    Memuat fasility...
+                                <TableCell colSpan={5} className="text-center">
+                                    Memuat Unit Facility...
                                 </TableCell>
                             </TableRow>
-                        ) : fasility.length === 0 ? (
+                        ) : typeUnits.length === 0 ? (
                             <TableRow>
-                                <TableCell
-                                    colSpan={8}
-                                    className="text-center"
-                                >
-                                    Belum ada user.
+                                <TableCell colSpan={5} className="text-center">
+                                    Belum ada Unit Facility.
                                 </TableCell>
                             </TableRow>
                         ) : (
-                            users.map((user) => (
-                                <TableRow key={user.id}>
-                                    <TableCell>{user.id}</TableCell>
-
-                                    <TableCell className="font-medium">
-                                        {user.kodeUser ?? "-"}
+                            typeUnits.map((item) => (
+                                <TableRow key={item.idUnitType}>
+                                    <TableCell>
+                                        {item.idUnitType}
                                     </TableCell>
 
                                     <TableCell className="font-medium">
-                                        {user.fullname}
-                                    </TableCell>
-
-                                    <TableCell>{user.email}</TableCell>
-
-                                    <TableCell className="capitalize">
-                                        {user.role}
+                                        {item.namaTypeUnit}
                                     </TableCell>
 
                                     <TableCell>
-                                        {user.hasToken
-                                            ? "Tersimpan"
-                                            : "Belum ada"}
+                                        {item.branchId}
                                     </TableCell>
 
                                     <TableCell>
                                         {new Date(
-                                            user.createdAt
+                                            item.createdAt
                                         ).toLocaleDateString("id-ID")}
                                     </TableCell>
 
@@ -207,11 +210,10 @@ export default function FasilityManagementPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                aria-label={`Edit ${user.fullname}`}
-                                                title="Edit user"
+                                                title="Edit Unit Facility"
                                                 onClick={() =>
                                                     router.push(
-                                                        `/admin/user-management/form/${user.id}`
+                                                        `/admin/type-unit/form/${item.idUnitType}`
                                                     )
                                                 }
                                             >
@@ -222,10 +224,9 @@ export default function FasilityManagementPage() {
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                aria-label={`Hapus ${user.fullname}`}
-                                                title="Hapus user"
+                                                title="Hapus Unit Facility"
                                                 onClick={() =>
-                                                    void deleteUser(user)
+                                                    void deleteTypeUnit(item)
                                                 }
                                             >
                                                 <Trash2 aria-hidden="true" />
@@ -245,9 +246,7 @@ export default function FasilityManagementPage() {
                         <PaginationItem>
                             <PaginationPrevious
                                 href="#"
-                                aria-disabled={
-                                    currentPage === 1 || isLoading
-                                }
+                                aria-disabled={currentPage === 1 || isLoading}
                                 className={
                                     currentPage === 1 || isLoading
                                         ? "pointer-events-none opacity-50"
@@ -272,7 +271,6 @@ export default function FasilityManagementPage() {
                                         <PaginationLink
                                             href="#"
                                             isActive={item === currentPage}
-                                            aria-label={`Go to page ${item}`}
                                             onClick={(event) => {
                                                 event.preventDefault()
 
@@ -290,7 +288,6 @@ export default function FasilityManagementPage() {
                                 </PaginationItem>
                             )
                         )}
-
 
                         <PaginationItem>
                             <PaginationNext
@@ -338,7 +335,12 @@ function getPageItems(
     }
 
     if (currentPage >= totalPages - 1) {
-        return ["ellipsis", totalPages - 2, totalPages - 1, totalPages]
+        return [
+            "ellipsis",
+            totalPages - 2,
+            totalPages - 1,
+            totalPages,
+        ]
     }
 
     return [
